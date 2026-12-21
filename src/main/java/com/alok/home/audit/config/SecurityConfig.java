@@ -1,5 +1,6 @@
 package com.alok.home.audit.config;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -14,7 +15,11 @@ public class SecurityConfig {
         return http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/events", "/actuator/health/**").permitAll()
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers(request -> "/home/audit/events".equals(request.getRequestURI())
+                                || "/events".equals(request.getRequestURI())
+                                || "/events".equals(request.getServletPath())).permitAll()
+                        .requestMatchers("/actuator/health/**", "/home/audit/actuator/health/**").permitAll()
                         .anyRequest().denyAll())
                 .build();
     }

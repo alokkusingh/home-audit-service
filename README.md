@@ -5,7 +5,7 @@ Spring Boot service that stores Home Stack login, API, email, and scheduled-acti
 ## Event and access model
 
 - Producers send `POST /home/audit/events` with the `X-Audit-Key` header. The key must be supplied through `AUDIT_INGEST_API_KEY`; ingestion is disabled when it is unset.
-- The dashboard reads `GET /home/audit/events?limit=100` with the user's Google ID token. The service revalidates the token with Home Auth and requires the `ADMIN` or `ROLE_ADMIN` role on every read.
+- The dashboard reads `GET /home/audit/events?limit=100` with the `HOME_STACK_ACCESS_TOKEN` session cookie. The service forwards only that cookie to Home Auth for validation and requires the `ADMIN` or `ROLE_ADMIN` role on every read.
 - Current producers cover successful dashboard login, Home API/email/ETL/search HTTP requests, email sends, scheduled refreshes, and hourly cache eviction.
 - Records contain actor, event category, source, action, HTTP method/path, outcome, status code, and server-generated time. Producers must not send request bodies, query strings, tokens, email recipients, or message contents.
 - The default profile uses an in-memory H2 database for local development. The `prod` profile uses MySQL and validates the schema created by the Liquibase migration.

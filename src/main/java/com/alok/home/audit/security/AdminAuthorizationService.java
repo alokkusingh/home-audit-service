@@ -15,6 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.Duration;
 
 import static org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE;
+import static org.springframework.http.HttpStatus.UNAUTHORIZED;
 
 @Service
 public class AdminAuthorizationService {
@@ -33,22 +34,24 @@ public class AdminAuthorizationService {
         this.authServiceUrl = authServiceUrl;
     }
 
-    public boolean isAdmin(String authorization) {
-        if (authorization == null || !authorization.startsWith("Bearer ")) {
+    public boolean isAdmin(String sessionToken) {
+        if (sessionToken == null || sessionToken.isBlank()) {
             return false;
         }
 
         HttpHeaders headers = new HttpHeaders();
-        headers.set(HttpHeaders.AUTHORIZATION, authorization);
+        headers.set(HttpHeaders.COOKIE, "HOME_STACK_ACCESS_TOKEN=" + sessionToken);
         try {
             ResponseEntity<AuthUserResponse> response = restTemplate.exchange(
                     authServiceUrl,
-                    HttpMethod.POST,
-                    new HttpEntity<>(null, headers),
+                    HttpMethod.GET,
+                    new HttpEntity<>(headers),
                     AuthUserResponse.class
             );
             return response.getBody() != null
                     && hasAdminRole(response.getBody().userRole());
+        } catch (HttpClientErrorException.Unauthorized exception) {
+            throw new ResponseStatusException(UNAUTHORIZED, "Session has expired");
         } catch (HttpClientErrorException exception) {
             return false;
         } catch (RestClientException exception) {

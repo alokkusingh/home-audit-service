@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: home-audit-service
+  datasource:
+    url: jdbc:h2:mem:home_audit;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+server:
+  port: 8083
+  servlet:
+    context-path: /home/audit
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+audit:
+  ingest:
+    api-key: ${AUDIT_INGEST_API_KEY:}
+  auth-service-url: ${AUDIT_AUTH_SERVICE_URL:http://localhost:8081/home/auth/google/validate/id-token}

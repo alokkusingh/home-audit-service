@@ -1,5 +1,8 @@
 package com.alok.home.audit.model;
 
+import com.alok.home.commons.audit.model.AuditEventCategory;
+import com.alok.home.commons.audit.model.AuditEventRequest;
+import com.alok.home.commons.audit.model.AuditOutcome;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

@@ -1,9 +1,9 @@
 package com.alok.home.audit.service;
 
+import com.alok.home.commons.audit.model.AuditEventCategory;
+import com.alok.home.commons.audit.model.AuditEventRequest;
+import com.alok.home.commons.audit.model.AuditOutcome;
 import com.alok.home.audit.model.AuditEvent;
-import com.alok.home.audit.model.AuditEventCategory;
-import com.alok.home.audit.model.AuditEventRequest;
-import com.alok.home.audit.model.AuditOutcome;
 import com.alok.home.audit.repository.AuditEventRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
